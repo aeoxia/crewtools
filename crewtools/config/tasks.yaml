@@ -1,17 +1,49 @@
-research_task:
+analyze_frontend_task:
   description: >
-    Conduct a thorough research about {topic}
-    Make sure you find any interesting and relevant information given
-    the current year is {current_year}.
-  expected_output: >
-    A list with 10 bullet points of the most relevant information about {topic}
-  agent: researcher
+    Explore the React/Next.js project located at {project_path}.
+    Read the directory structure and key source files, then document:
 
-reporting_task:
-  description: >
-    Review the context you got and expand each topic into a full section for a report.
-    Make sure the report is detailed and contains any and all relevant information.
+      1. Top-level layout (pages/, app/, components/, hooks/, lib/, public/, etc.)
+      2. Routing strategy — Pages Router vs App Router — and the key routes/layouts
+      3. Shared layout components and their composition patterns
+      4. Custom React hooks (name, file path, what each hook does)
+      5. State management approach (Context API, Zustand, Redux, Jotai, etc.)
+      6. Data-fetching patterns (getServerSideProps, getStaticProps, React Server
+         Components, SWR, React Query, fetch with cache directives, etc.)
+      7. Key third-party libraries from package.json
+      8. Environment variables referenced in the code or listed in .env.example
+
+    Current year: {current_year}
   expected_output: >
-    A fully fledged report with the main topics, each with a full section of information.
-    Formatted as markdown without '```'
-  agent: reporting_analyst
+    A structured Markdown analysis report with a section for each of the eight
+    points above. Each section lists findings as bullet points with file-path
+    references where relevant. No wrapping code fences around the document.
+  agent: frontend_analyst
+
+write_frontend_docs_task:
+  description: >
+    Using the codebase analysis, produce developer documentation for the
+    React/Next.js project at {project_path}.
+
+    Write each of the following as a separate Markdown file inside
+    {project_path}/ai/docs/ (create the directory if it does not exist):
+
+      - overview.md            — project purpose, tech stack, high-level architecture
+      - directory-structure.md — annotated tree of the top-level directories
+      - routing.md             — routing strategy, layouts, key routes with examples
+      - components.md          — component library overview with descriptions
+      - hooks.md               — custom hooks reference (signature, purpose, usage)
+      - state-management.md    — state management approach with usage patterns
+      - data-fetching.md       — data-fetching patterns with code snippets
+      - environment-variables.md — all env vars, expected values, where they are used
+      - getting-started.md     — local setup steps inferred from package.json scripts
+
+    Each file must be self-contained and well-structured.
+    No wrapping code fences around the whole document.
+  expected_output: >
+    Nine Markdown files written to {project_path}/ai/docs/, one per topic listed
+    above. Each file is properly formatted, references concrete examples from the
+    codebase, and contains no placeholder text.
+  agent: frontend_doc_writer
+  context:
+    - analyze_frontend_task

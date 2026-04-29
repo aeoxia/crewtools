@@ -3,6 +3,8 @@ from crewai.project import CrewBase, agent, crew, task
 from crewai.agents.agent_builder.base_agent import BaseAgent
 from crewai_tools import DirectoryReadTool, FileReadTool, FileWriterTool
 
+from crewtools.llm import get_llm
+
 
 @CrewBase
 class Crewtools():
@@ -15,6 +17,7 @@ class Crewtools():
     def frontend_analyst(self) -> Agent:
         return Agent(
             config=self.agents_config['frontend_analyst'],  # type: ignore[index]
+            llm=get_llm(),
             tools=[DirectoryReadTool(), FileReadTool()],
             verbose=True,
         )
@@ -23,6 +26,7 @@ class Crewtools():
     def frontend_doc_writer(self) -> Agent:
         return Agent(
             config=self.agents_config['frontend_doc_writer'],  # type: ignore[index]
+            llm=get_llm(),
             tools=[FileWriterTool()],
             verbose=True,
         )
@@ -43,8 +47,8 @@ class Crewtools():
     def crew(self) -> Crew:
         """Creates the Crewtools frontend documentation crew"""
         return Crew(
-            agents=self.agents,   # populated by @agent decorators
-            tasks=self.tasks,     # populated by @task decorators
+            agents=self.agents,
+            tasks=self.tasks,
             process=Process.sequential,
             verbose=True,
         )

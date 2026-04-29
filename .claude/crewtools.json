@@ -1,0 +1,14 @@
+{
+  "llm_backend": "claude-code",
+  "model": "claude-sonnet-4-6",
+  "timeout_seconds": 300,
+
+  "_docs": {
+    "llm_backend": {
+      "claude-code": "Delegates LLM calls to the local `claude` CLI. Uses your existing Claude subscription — no API key, no per-token billing. Requires `claude` to be installed and authenticated.",
+      "anthropic-api": "Calls the Anthropic API directly via langchain-anthropic. Requires ANTHROPIC_API_KEY in .env. Billed per token — separate from your subscription."
+    },
+    "model": "Model alias or full ID passed to --model. Aliases: 'sonnet' (claude-sonnet-4-6), 'opus' (claude-opus-4-6), 'haiku' (claude-haiku-4-5-20251001).",
+    "timeout_seconds": "Max seconds to wait for a single claude CLI call before raising an error. Increase for large codebases."
+  }
+}
